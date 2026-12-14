@@ -1,105 +1,469 @@
-# SupportIQ AI
+# SupportIQ — AI-Powered Customer Support Ticket Triage System
 
-**AI-Powered Customer Support Ticket Triage with Human-in-the-Loop Review**
+## Private AI Engineering Project
 
-SupportIQ AI is an end-to-end machine learning application that helps support teams classify customer tickets, prioritize issues, route requests, and review uncertain AI decisions.
+An AI-powered customer support ticket classification and triage system that automatically analyzes incoming support messages, predicts ticket categories, determines priority levels, and recommends the appropriate support team.
 
-Built with Python, FastAPI, scikit-learn, Streamlit, SQLite, Docker, and GitHub Actions.
+The system combines:
 
-## Key Features
+- Machine Learning classification developed using Python and Scikit-learn
+- TF-IDF text feature extraction
+- Logistic Regression classification model
+- FastAPI backend for ticket processing and management
+- SQLite database for ticket and review persistence
+- Streamlit interactive operations dashboard
+- Human-in-the-loop review workflow
 
-- Automated ticket category classification
-- Rule-based priority recommendation
-- Team routing recommendations
-- Confidence-aware human escalation
-- Persistent ticket and prediction records
-- Human review and audit history
-- Interactive operations dashboard
-- REST API with OpenAPI documentation
-- Automated tests and containerized deployment
+---
 
-## Architecture
+# 📌 Project Overview
 
-Streamlit Dashboard → FastAPI Backend → ML Classifier + Decision Engine → SQLite Database
+Customer support teams receive large volumes of messages related to different issues, including account problems, billing inquiries, delivery issues, and technical difficulties.
 
-The classifier uses TF-IDF and Logistic Regression. The decision engine combines predictions with business rules and review thresholds.
+Manually reviewing and assigning every ticket can increase response times and operational workload.
 
-## Technology Stack
+SupportIQ addresses this problem by automatically analyzing incoming support messages and generating structured triage decisions.
 
-Python 3.13 · FastAPI · scikit-learn · Streamlit · SQLite · pytest · Docker Compose · GitHub Actions
+The system performs:
 
-## Getting Started
+- Automatic ticket category classification
+- AI confidence score generation
+- Priority determination
+- Support team routing
+- Low-confidence prediction detection
+- Sensitive ticket identification
+- Human review flagging
+- Ticket history and review tracking
 
-### Requirements
+---
 
-- Docker Desktop with Linux container support
-- Docker Compose
+# 🎯 Project Objectives
 
-### Run with Docker
+The main objectives of this system are:
 
-```bash
-docker compose build
-docker compose up -d
+- Automate customer support ticket classification
+- Reduce manual ticket categorization
+- Identify high-priority support requests
+- Improve ticket routing efficiency
+- Detect uncertain AI predictions
+- Support human-in-the-loop decision-making
+- Maintain ticket processing and review history
+- Provide an interactive enterprise-style monitoring dashboard
+
+---
+
+# 🧠 Machine Learning Model
+
+## Algorithm Used
+
+### TF-IDF + Logistic Regression
+
+The system uses a text classification pipeline combining TF-IDF vectorization and Logistic Regression.
+
+**TF-IDF (Term Frequency–Inverse Document Frequency)**
+
+TF-IDF converts customer support messages into numerical feature representations.
+
+It helps identify important words and expressions within support messages.
+
+**Logistic Regression**
+
+The Logistic Regression classifier predicts the most likely support ticket category using the extracted text features.
+
+The model was selected because:
+
+- Suitable for text classification
+- Efficient for relatively small datasets
+- Provides class probability estimates
+- Supports interpretable baseline experimentation
+- Integrates effectively with Scikit-learn pipelines
+
+---
+
+# 🔍 Ticket Classification
+
+The model identifies four primary support categories.
+
+| Category | Description |
+|---|---|
+| Account | Login, registration and account-related issues |
+| Billing | Payments, invoices and subscription issues |
+| Delivery | Shipping, delivery and order-related problems |
+| Technical | Software errors and technical difficulties |
+
+---
+
+# 🎯 AI-Powered Decision Engine
+
+After classification, SupportIQ processes the prediction through a decision engine.
+
+The decision engine considers:
+
+- Predicted category
+- Model confidence
+- Ticket priority
+- Sensitive content indicators
+- Human review requirements
+
+### Human Review Mechanism
+
+The system flags tickets for human review when:
+
+- AI prediction confidence is below the configured threshold
+- A ticket contains potentially sensitive content
+- The automated decision requires additional verification
+
+This approach combines automated AI classification with human supervision.
+
+---
+
+# 🏗 System Architecture
+
+```text
+                 Customer
+                     |
+                     ↓
+             Support Ticket
+                     |
+                     ↓
+              FastAPI Backend
+                     |
+                     ↓
+           Input Validation
+                     |
+                     ↓
+           Text Preprocessing
+                     |
+                     ↓
+             TF-IDF Vectorizer
+                     |
+                     ↓
+          Logistic Regression Model
+                     |
+                     ↓
+           Classification Result
+                     |
+                     ↓
+             Decision Engine
+                     |
+          ┌──────────┴──────────┐
+          ↓                     ↓
+    Automated Routing     Human Review
+          |                     |
+          └──────────┬──────────┘
+                     |
+                     ↓
+               SQLite Database
+                     |
+                     ↓
+           Streamlit Dashboard
+                     |
+                     ↓
+          Support Operations Team
 ```
 
-Open the dashboard at `http://localhost:8501` and API documentation at `http://localhost:8000/docs`.
+---
 
-### Run Tests
+# 🖥 Backend Application (FastAPI)
 
-```bash
-python -m pytest tests/ -v
+## FastAPI
+
+The backend provides REST API endpoints for ticket processing, classification, management and review operations.
+
+### Main API Functionalities
+
+- Health monitoring
+- Create new support tickets
+- Retrieve ticket records
+- List and filter tickets
+- Generate AI classification results
+- Retrieve ticket details
+- Manage human review workflows
+- Retrieve review history
+
+### API Documentation
+
+FastAPI automatically generates interactive API documentation through Swagger UI.
+
+```text
+http://localhost:8000/docs
 ```
 
-Install the dependencies from `requirements.txt` before running tests locally.
+---
 
-## API Endpoints
+# 🗄 Database Management
 
-| Method | Path | Description |
-|---|---|---|
-| GET | `/health` | Check application health |
-| POST | `/api/v1/tickets` | Classify a new ticket |
-| GET | `/api/v1/tickets` | List tickets |
-| GET | `/api/v1/tickets/{ticket_id}` | View ticket details |
-| PATCH | `/api/v1/tickets/{ticket_id}/review` | Record human review |
-| GET | `/api/v1/tickets/{ticket_id}/reviews` | View review history |
+## SQLite
+
+SQLite is used to persist support ticket information and AI processing results.
+
+The database maintains:
+
+- Customer support tickets
+- Classification predictions
+- Decision results
+- Human review records
+- Review history
+
+The persistence layer allows ticket information and review activities to remain available across application restarts.
+
+---
+
+# 📊 Streamlit Operations Dashboard
+
+## Streamlit
+
+The Streamlit dashboard provides an interactive interface for support operations teams.
+
+Users can:
+
+- Monitor incoming support tickets
+- View AI classification results
+- Search and filter tickets
+- Monitor AI confidence scores
+- Identify tickets requiring human review
+- Inspect ticket details
+- Review ticket processing history
+- Submit new support tickets
+
+---
+
+# ✨ Dashboard Features
+
+## Overview Dashboard
+
+Provides a high-level view of support operations.
+
+Includes:
+
+- Total support tickets
+- Ticket category distribution
+- Priority distribution
+- AI classification insights
+- Human review queue overview
+
+---
+
+## Ticket Management
+
+Allows support teams to manage incoming customer support requests.
+
+Features:
+
+- Ticket listing
+- Search functionality
+- Category filtering
+- Priority filtering
+- Ticket detail inspection
+- AI prediction visibility
+
+---
+
+## AI Insights
+
+Provides information about the machine learning classification process.
+
+Includes:
+
+- Predicted ticket category
+- AI confidence score
+- Classification information
+- Category distribution
+- Prediction insights
+
+---
+
+## Human Review Queue
+
+Displays tickets that require additional human attention.
+
+Features:
+
+- Low-confidence prediction identification
+- Sensitive ticket review
+- Review status tracking
+- Human decision recording
+
+---
+
+## Review History
+
+Maintains a history of human review activities.
+
+Allows support teams to inspect previously reviewed tickets and their recorded decisions.
+
+---
+
+# 📸 User Interface Screenshots
+
+## Dashboard Overview
+
+Add your Streamlit dashboard screenshot here:
+
+```text
+screenshots/dashboard_overview.png
+```
+
+![SupportIQ Dashboard Overview](screenshots/dashboard_overview.png)
+
+---
+
+## Ticket Management
+
+Add your ticket management screenshot here:
+
+```text
+screenshots/ticket_management.png
+```
+
+![SupportIQ Ticket Management](screenshots/ticket_management.png)
+
+---
+
+## Human Review Queue
+
+Add your human review screenshot here:
+
+```text
+screenshots/human_review.png
+```
+
+![SupportIQ Human Review](screenshots/human_review.png)
+
+---
+
+## AI Classification Result
+
+Add your AI classification screenshot here:
+
+```text
+screenshots/ai_classification.png
+```
+
+![SupportIQ AI Classification](screenshots/ai_classification.png)
+
+---
+
+# 🛠 Technology Stack
+
+## Programming
+
+- Python
 
 ## Machine Learning
 
-The initial model uses TF-IDF text features and Logistic Regression.
+- Scikit-learn
+- TF-IDF Vectorizer
+- Logistic Regression
 
-The training dataset contains synthetic customer support messages across billing, delivery, account, and technical categories.
+## Data Processing
 
-The reported evaluation results are based on synthetic data and should not be interpreted as production accuracy.
+- Pandas
+- NumPy
 
-## Engineering Highlights
+## Backend Development
 
-- Separation of model inference and business rules
-- Human oversight for uncertain decisions
-- Persistent prediction and review history
-- API-driven dashboard architecture
-- Automated backend and client tests
-- Reproducible container build configuration
+- FastAPI
+- Pydantic
+- Uvicorn
 
-## Screenshots
+## Database
 
-Add screenshots of:
+- SQLite
 
-1. Operations Overview
-2. Ticket Queue
-3. AI Insights
-4. Human Review
-5. Review History
+## Frontend
 
-## Limitations
+- Streamlit
 
-This is a portfolio demonstration, not a production-ready customer support platform.
+## Testing
 
-Authentication, authorization, privacy controls, model monitoring, representative evaluation data, and production infrastructure are future improvements.
+- Pytest
+- HTTPX
 
-## Architecture Documentation
+## Development Tools
 
-See `docs/architecture.md` for the component design, data flow, decision workflow, and engineering tradeoffs.
+- Visual Studio Code
+- Git
+- GitHub
 
-## Author
+---
 
-AI Engineering Portfolio Project
+# 📂 Project Structure
+
+```text
+SupportIQ-AI-Ticket-Triage/
+│
+├── app/
+│
+├── api/
+│
+├── models/
+│
+├── data/
+│   ├── raw/
+│   │
+│   └── processed/
+│
+├── tests/
+│
+├── dashboard/
+│
+├── database/
+│
+├── screenshots/
+│
+├── requirements.txt
+│
+└── README.md
+```
+
+---
+
+# ⚙ Installation
+
+## Clone the Repository
+
+```bash
+git clone https://github.com/IleeshaUdari/Support-IQ-AI-Ticket-Triage--AI-Engineering.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd Support-IQ-AI-Ticket-Triage--AI-Engineering
+```
+
+## Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the environment.
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+## Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# ▶ Run Application
+
+## Start FastAPI Backend
+
+```bash
+uvicorn api.main:app --reload
+```
+
+Backend:
+
+```text
+http://localhost
