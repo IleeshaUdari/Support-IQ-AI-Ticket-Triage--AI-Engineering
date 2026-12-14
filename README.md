@@ -1,4 +1,4 @@
-# SupportIQ - AI-Powered Customer Support Ticket Triage System
+# SupportIQ - AI Powered Customer Support Ticket Triage System
 
 ## Private AI Engineering Project
 
