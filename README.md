@@ -294,56 +294,6 @@ Allows support teams to inspect previously reviewed tickets and their recorded d
 
 ---
 
-# 📸 User Interface Screenshots
-
-## Dashboard Overview
-
-Add your Streamlit dashboard screenshot here:
-
-```text
-screenshots/dashboard_overview.png
-```
-
-![SupportIQ Dashboard Overview](screenshots/dashboard_overview.png)
-
----
-
-## Ticket Management
-
-Add your ticket management screenshot here:
-
-```text
-screenshots/ticket_management.png
-```
-
-![SupportIQ Ticket Management](screenshots/ticket_management.png)
-
----
-
-## Human Review Queue
-
-Add your human review screenshot here:
-
-```text
-screenshots/human_review.png
-```
-
-![SupportIQ Human Review](screenshots/human_review.png)
-
----
-
-## AI Classification Result
-
-Add your AI classification screenshot here:
-
-```text
-screenshots/ai_classification.png
-```
-
-![SupportIQ AI Classification](screenshots/ai_classification.png)
-
----
-
 # 🛠 Technology Stack
 
 ## Programming
